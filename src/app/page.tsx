@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-
+import HeroSlider from "@/Components/HeroSlider";
+import Navbar from "@/Components/Navbar";
+import ShopByCar from "@/Components/Shopbycar";
 const navLinks = ["Home", "Products", "Categories", "Brands", "Contact"];
 const stats = [{ num: "500", label: "Products" }, { num: "12K", label: "Happy Customers" }, { num: "50", label: "Top Brands" }, { num: "8", label: "Years Experience" }];
 const categories = [{ icon: "🔧", name: "Performance", count: 142 }, { icon: "💡", name: "Lighting", count: 98 }, { icon: "🛡️", name: "Protection", count: 75 }, { icon: "🎧", name: "Audio & Tech", count: 110 }, { icon: "🪑", name: "Interior", count: 89 }, { icon: "🧴", name: "Car Care", count: 64 }, { icon: "🏎️", name: "Exterior Styling", count: 121 }, { icon: "🔩", name: "Wheels & Tyres", count: 53 }];
@@ -78,51 +80,16 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
   );
 }
 
-function Navbar() {
-  return (
-    <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, padding: "0 48px", height: "64px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(10,10,10,0.98)", borderBottom: "1px solid #1e1e1e" }}>
-      <div style={{ fontFamily: "serif", fontSize: "26px", fontWeight: 900, letterSpacing: "4px", cursor: "pointer" }}><span style={{ color: "#E03030" }}>AUTO</span><span style={{ color: "#fff" }}>VIBE</span></div>
-      <ul style={{ display: "flex", gap: "36px", listStyle: "none" }}>{navLinks.map((l) => (<li key={l}><a href="#" style={{ color: "#888", textDecoration: "none", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", fontWeight: 500 }} onMouseEnter={e => (e.currentTarget.style.color = "#fff")} onMouseLeave={e => (e.currentTarget.style.color = "#888")}>{l}</a></li>))}</ul>
-      <button style={{ background: "#E03030", color: "#fff", border: "none", padding: "10px 28px", fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", cursor: "pointer", fontWeight: 700 }} onMouseEnter={e => (e.currentTarget.style.background = "#B01010")} onMouseLeave={e => (e.currentTarget.style.background = "#E03030")}>Shop Now</button>
-    </nav>
-  );
-}
 
-function Hero() {
-  return (
-    <section style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 48px", paddingTop: "80px", position: "relative", overflow: "hidden", backgroundImage: "url('https://images.unsplash.com/photo-1624085568108-36410cfe4d24?w=1920&q=80')", backgroundSize: "cover", backgroundPosition: "center" }}>
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 60%, rgba(20,0,0,0.75) 100%)" }} />
-      <div style={{ position: "absolute", right: "-20px", top: "50%", transform: "translateY(-50%)", fontFamily: "serif", fontSize: "220px", fontWeight: 900, color: "rgba(255,255,255,0.03)", letterSpacing: "-10px", pointerEvents: "none", userSelect: "none", lineHeight: 1 }}>AUTO</div>
-      <div style={{ position: "relative", zIndex: 2, maxWidth: "800px" }}>
-        <div style={{ fontSize: "11px", letterSpacing: "5px", textTransform: "uppercase", color: "#E03030", marginBottom: "20px", fontWeight: 600 }}>Pakistan&apos;s Premier Car Accessories</div>
-        <h1 style={{ fontFamily: "serif", fontSize: "clamp(60px, 10vw, 110px)", lineHeight: 0.88, fontWeight: 900, marginBottom: "32px" }}>
-          <span style={{ display: "block", color: "#fff" }}>ELEVATE</span>
-          <span style={{ display: "block", color: "#E03030" }}>YOUR</span>
-          <span style={{ display: "block", WebkitTextStroke: "1px #888", color: "transparent" }}>DRIVE</span>
-        </h1>
-        <p style={{ fontSize: "15px", color: "#aaa", maxWidth: "420px", lineHeight: 1.9, fontWeight: 300, marginBottom: "44px" }}>Performance parts, premium styling, and professional protection — everything your car deserves.</p>
-        <div style={{ display: "flex", gap: "16px", marginBottom: "72px" }}>
-          <button style={{ background: "#E03030", color: "#fff", border: "none", padding: "16px 40px", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", cursor: "pointer", fontWeight: 700 }} onMouseEnter={e => (e.currentTarget.style.background = "#B01010")} onMouseLeave={e => (e.currentTarget.style.background = "#E03030")}>Explore Products</button>
-          <button style={{ background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,0.3)", padding: "16px 40px", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase", cursor: "pointer", fontWeight: 600 }} onMouseEnter={e => { e.currentTarget.style.borderColor = "#E03030"; e.currentTarget.style.color = "#E03030"; }} onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.3)"; e.currentTarget.style.color = "#fff"; }}>View Catalog</button>
-        </div>
-        <div style={{ display: "flex", gap: "48px", borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "40px" }}>
-          {stats.map((s) => (<div key={s.label}><div style={{ fontFamily: "serif", fontSize: "36px", fontWeight: 900, color: "#fff", lineHeight: 1 }}>{s.num}<span style={{ color: "#E03030" }}>+</span></div><div style={{ fontSize: "11px", letterSpacing: "2px", textTransform: "uppercase", color: "#888", marginTop: "6px" }}>{s.label}</div></div>))}
-        </div>
-      </div>
-      <div style={{ position: "absolute", bottom: "40px", left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
-        <span style={{ fontSize: "10px", letterSpacing: "3px", color: "#aaa", textTransform: "uppercase" }}>Scroll</span>
-        <div style={{ width: "1px", height: "40px", background: "linear-gradient(to bottom, #E03030, transparent)" }} />
-      </div>
-    </section>
-  );
-}
+
+
 
 function Categories() {
   return (
     <section style={{ padding: "100px 48px", background: "#0a0a0a" }}>
       <div className="reveal" style={{ marginBottom: "48px" }}>
         <div style={{ fontSize: "11px", letterSpacing: "4px", textTransform: "uppercase", color: "#E03030", marginBottom: "12px" }}>Browse by Type</div>
-        <h2 style={{ fontFamily: "serif", fontSize: "52px", fontWeight: 900 }}>Shop Categories</h2>
+        <h2 style={{ fontFamily: "serif", fontSize: "52px", fontWeight: 900, color: "#fff" }}>Shop Categories</h2>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "2px", background: "#111" }}>
         {categories.map((c) => (<div key={c.name} className="reveal" style={{ background: "#0f0f0f", padding: "36px 28px", cursor: "pointer", position: "relative", transition: "background 0.3s", borderBottom: "2px solid transparent" }} onMouseEnter={e => { e.currentTarget.style.background = "#141414"; e.currentTarget.style.borderBottomColor = "#E03030"; }} onMouseLeave={e => { e.currentTarget.style.background = "#0f0f0f"; e.currentTarget.style.borderBottomColor = "transparent"; }}><div style={{ fontSize: "36px", marginBottom: "16px" }}>{c.icon}</div><div style={{ fontFamily: "serif", fontSize: "20px", fontWeight: 700, color: "#fff" }}>{c.name}</div><div style={{ fontSize: "12px", color: "#555", marginTop: "6px" }}>{c.count} products</div><div style={{ position: "absolute", top: "28px", right: "24px", color: "#E03030", fontSize: "18px" }}>→</div></div>))}
@@ -232,9 +199,10 @@ export default function Home() {
   const [selected, setSelected] = useState<Product | null>(null);
   useScrollReveal();
   return (
-    <main style={{ background: "#050505", minHeight: "100vh" }}>
+    <main style={{ background: "#050505", display: "block" }}>
       <Navbar />
-      <Hero />
+      <HeroSlider />
+      <ShopByCar />
       <Categories />
       <Products onSelect={setSelected} />
       <Banner />
